@@ -40,7 +40,7 @@ export function ContactInfo() {
           variants={headingVariants}
           className="font-heading text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[1.05] tracking-wide text-text"
         >
-          Let&apos;s Work{" "}
+          Let&apos;s Mingle{" "}
           <span className="bg-brand-gradient bg-clip-text text-transparent">
             Together
           </span>
