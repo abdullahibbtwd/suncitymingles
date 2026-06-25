@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { smoothScrollToHash, smoothScrollToTop } from "@/lib/smooth-scroll";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -13,6 +15,27 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hash: string
+  ) => {
+    e.preventDefault();
+    closeMenu();
+    smoothScrollToHash(hash);
+    window.history.pushState(null, "", hash);
+  };
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.location.pathname === "/") {
+      e.preventDefault();
+      closeMenu();
+      smoothScrollToTop();
+      window.history.pushState(null, "", "/");
+    } else {
+      closeMenu();
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -39,10 +62,10 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-6 px-5 md:h-16 md:px-8 lg:px-10">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="group flex shrink-0 items-center gap-2.5"
-          onClick={closeMenu}
+          onClick={handleHomeClick}
         >
           <div className="relative">
             <div
@@ -66,7 +89,7 @@ export function Navbar() {
               22 Club
             </span>
           </div>
-        </a>
+        </Link>
 
         <nav
           className="hidden items-center gap-1 font-sans md:flex"
@@ -76,6 +99,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleHashClick(e, link.href)}
               className="group relative px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-text-secondary transition-colors hover:text-primary"
             >
               {link.label}
@@ -90,6 +114,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#membership"
+            onClick={(e) => handleHashClick(e, "#membership")}
             className="hidden rounded-full bg-brand-gradient px-5 py-2 font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-background transition-all duration-300 hover:opacity-90 hover:shadow-[0_0_24px_rgba(237,152,41,0.35)] md:inline-flex"
           >
             Join the Club
@@ -142,16 +167,16 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleHashClick(e, link.href)}
               className="rounded-lg px-3 py-3 font-sans text-sm font-medium uppercase tracking-[0.22em] text-text-secondary transition-colors hover:bg-surface hover:text-primary"
-              onClick={closeMenu}
             >
               {link.label}
             </a>
           ))}
           <a
             href="#membership"
+            onClick={(e) => handleHashClick(e, "#membership")}
             className="mt-3 rounded-full bg-brand-gradient px-6 py-3.5 text-center font-sans text-xs font-medium uppercase tracking-[0.22em] text-background"
-            onClick={closeMenu}
           >
             Join the Club
           </a>

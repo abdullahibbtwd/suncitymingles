@@ -1,6 +1,19 @@
+"use client";
+
+import { smoothScrollToHash } from "@/lib/smooth-scroll";
+
 export function Hero() {
+  const handleHashClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    hash: string
+  ) => {
+    e.preventDefault();
+    smoothScrollToHash(hash);
+    window.history.pushState(null, "", hash);
+  };
+
   return (
-    <section className="relative flex min-h-screen flex-col overflow-hidden">
+    <section id="about" className="relative flex min-h-screen scroll-mt-20 flex-col overflow-hidden md:scroll-mt-24">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute left-1/2 top-[38%] h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/6 blur-[100px]" />
         <div className="absolute right-[-10%] top-0 h-px w-[45%] bg-gradient-to-l from-border to-transparent" />
@@ -36,25 +49,20 @@ export function Hero() {
         <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row animate-fade-up [animation-delay:400ms]">
           <a
             href="#membership"
+            onClick={(e) => handleHashClick(e, "#membership")}
             className="min-w-[200px] rounded-full bg-brand-gradient px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-background transition-opacity hover:opacity-90"
           >
             Request Membership
           </a>
           <a
-            href="#about"
+            href="#contact"
+            onClick={(e) => handleHashClick(e, "#contact")}
             className="min-w-[200px] rounded-full border border-border px-8 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-text transition-colors hover:border-primary hover:text-primary"
           >
             Discover More
           </a>
         </div>
       </main>
-
-      <footer className="relative z-10 border-t border-border/60 px-6 py-6 md:px-12">
-        <div className="flex flex-col items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.28em] text-warm-gray md:flex-row">
-          <p className="font-logo">SunCity Mingles 22 Club</p>
-          <p>Brotherhood · Leadership · Legacy</p>
-        </div>
-      </footer>
     </section>
   );
 }
