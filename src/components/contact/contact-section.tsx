@@ -6,12 +6,12 @@ import { PhoneGraphic } from "./phone-graphic";
 
 export function ContactSection() {
   return (
+  
     <section
       id="contact"
       className="relative scroll-mt-20 overflow-hidden border-t border-border/40 py-20 md:scroll-mt-24 md:py-28"
     >
       <div id="membership" className="absolute -top-20" aria-hidden="true" />
-      <div id="events" className="absolute -top-20" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -31,12 +31,8 @@ export function ContactSection() {
         </div>
 
       </div>
-         <footer className="relative z-10 border-t border-border/60 px-6 py-6 md:px-12">
-        <div className="flex flex-col items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.28em] text-warm-gray md:flex-row">
-          <p className="font-logo">SunCity Mingles 22 Club</p>
-          <p>Brotherhood · Leadership · Legacy</p>
-        </div>
-      </footer>
+         
     </section>
+    
   );
 }
