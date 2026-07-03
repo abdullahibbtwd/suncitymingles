@@ -1,11 +1,13 @@
 import type { ClubEvent } from "@/types/event";
 
-export const upcomingEvents: ClubEvent[] = [
+export const upcomingEvents: ClubEvent[] = [];
+
+export const pastEvents: ClubEvent[] = [
   {
     id: "evt_20260628_suncity",
     title: "Suncity Mingles 22 Mini World Cup",
     slug: "suncity-mingles-22-mini-world-cup",
-    status: "upcoming",
+    status: "past",
     isFeatured: true,
     bannerImage: "/image.jpeg",
     dateTime: {
@@ -34,8 +36,6 @@ export const upcomingEvents: ClubEvent[] = [
     createdAt: "2026-06-25T21:00:00Z",
   },
 ];
-
-export const pastEvents: ClubEvent[] = [];
 
 export const allEvents: ClubEvent[] = [...upcomingEvents, ...pastEvents];
 
